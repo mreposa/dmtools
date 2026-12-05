@@ -22,11 +22,6 @@ public class SpellBookGenerator {
     }
 
     public SpellBook generate(int casterLevel, String casterClass, int intelligenceScorePosition) {
-        if (casterClass.equals(SpellTable.SPELL_BOOK_CLASSES[1]) && intelligenceScorePosition < 6) {
-            // Minimum 15 Intelligence required for Illusionists
-            intelligenceScorePosition = 6;
-        }
-
         int maxSpellLevel = getMaxSpellLevel(casterLevel, casterClass, intelligenceScorePosition);
 
         SpellBook spellBook = new SpellBook(casterLevel, casterClass, maxSpellLevel);
@@ -147,23 +142,44 @@ public class SpellBookGenerator {
     }
 
     private int getSpellCount(int spellLevel, String casterClass, int casterLevel, int intelligenceScorePosition) {
-        int spellCount = SpellTable.MIN_NUMBER_SPELLS[0];
+        int spellCount;
+        int spellCountMin;
+        int spellCountMax;
+
+        if (casterClass.equals(SpellTable.SPELL_BOOK_CLASSES[0])) {
+            spellCount = SpellTable.MIN_NUMBER_SPELLS[0];
+        }
+        else {
+            spellCount = SpellTable.ILLUSIONIST_MIN_NUMBER_SPELLS[0];
+        }
 
         if (casterLevel > 1) {
-            int spellCountMin = SpellTable.MIN_NUMBER_SPELLS[intelligenceScorePosition];
-            int spellCountMax;
+            if (casterClass.equals(SpellTable.SPELL_BOOK_CLASSES[0])) {
+                spellCountMin = SpellTable.MIN_NUMBER_SPELLS[intelligenceScorePosition];
+                spellCount = spellCountMin;
 
-            spellCount = spellCountMin;
-
-            // SPECIAL CASE: a 19 or higher Intelligence score gives access to all spells
-            if (intelligenceScorePosition == SpellTable.INTELLIGENCE_SCORE.length - 1) {
-                // Determine what "all" means for each spell level
-                spellCountMax = getTotalSpellCount(spellLevel, casterClass);
+                // SPECIAL CASE: a 19 or higher Intelligence score gives access to all spells
+                if (intelligenceScorePosition == SpellTable.INTELLIGENCE_SCORE.length - 1) {
+                    // Determine what "all" means for each spell level
+                    spellCountMax = getTotalSpellCount(spellLevel, casterClass);
+                } else {
+                    // Determine which is lower: max spells allowed by Intelligence score or total number of spells
+                    spellCountMax = getCasterMaximumSpellCount(SpellTable.MAX_NUMBER_SPELLS[intelligenceScorePosition],
+                            spellLevel, casterClass);
+                }
             }
             else {
-                // Determine which is lower: max spells allowed by Intelligence score or total number of spells
-                spellCountMax = getCasterMaximumSpellCount(SpellTable.MAX_NUMBER_SPELLS[intelligenceScorePosition],
-                        spellLevel, casterClass);
+                spellCountMin = SpellTable.ILLUSIONIST_MIN_NUMBER_SPELLS[intelligenceScorePosition];
+                spellCount = spellCountMin;
+
+                // SPECIAL CASE: a 19 or higher Intelligence score gives access to all spells
+                if (intelligenceScorePosition == SpellTable.ILLUSIONIST_INTELLIGENCE_SCORE.length - 1) {
+                    // Determine what "all" means for each spell level
+                    spellCountMax = getTotalSpellCount(spellLevel, casterClass);
+                } else {
+                    // Determine which is lower: max spells allowed by Intelligence score or total number of spells
+                    spellCountMax = getCasterMaximumSpellCount(SpellTable.ILLUSIONIST_MAX_NUMBER_SPELLS[intelligenceScorePosition], spellLevel, casterClass);
+                }
             }
 
             // Randomize the actual number of spells for this level

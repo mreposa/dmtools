@@ -8,6 +8,7 @@ import javax.swing.*;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import java.awt.*;
+import java.awt.event.ItemEvent;
 import java.util.Set;
 
 public class SpellGeneratorPanel extends JPanel {
@@ -52,9 +53,23 @@ public class SpellGeneratorPanel extends JPanel {
         JLabel label3 = new JLabel("Level:");
         selectionPanel.add(label3);
 
-        this.spellLevel = new JComboBox<>(SpellTable.SPELL_LEVELS);
+        this.spellLevel = new JComboBox<>(SpellTable.MU_SPELL_LEVELS);
         this.spellLevel.setSelectedIndex(0);
         selectionPanel.add(this.spellLevel);
+
+        // Update spell levels based on caster class
+        this.casterClass.addItemListener(e -> {
+            if (e.getStateChange() == ItemEvent.SELECTED) {
+                String selectedClass = (String)e.getItem();
+                if (selectedClass.equals(SpellTable.SPELL_CLASSES[0])) {
+                    this.spellLevel.setModel(new DefaultComboBoxModel<>(SpellTable.MU_SPELL_LEVELS));
+                }
+                else {
+                    this.spellLevel.setModel(new DefaultComboBoxModel<>(SpellTable.SPELL_LEVELS));
+                }
+                this.spellLevel.setSelectedIndex(0);
+            }
+        });
 
         JButton generateButton = new JButton("Generate");
         Dimension bd = new Dimension(90, 20);
@@ -83,12 +98,6 @@ public class SpellGeneratorPanel extends JPanel {
         int count = this.spellCount.getSelectedIndex() + 1;
         int level = this.spellLevel.getSelectedIndex() + 1;
         String casterClass = SpellTable.SPELL_CLASSES[this.casterClass.getSelectedIndex()];
-
-        if (!casterClass.equals(SpellTable.SPELL_CLASSES[0])) {
-            if (level > 7) {
-                level = 7;
-            }
-        }
 
         java.util.Set<String> spells = this.spellGenerator.generate(count, level, casterClass);
 

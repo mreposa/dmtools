@@ -9,6 +9,7 @@ import javax.swing.*;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import java.awt.*;
+import java.awt.event.ItemEvent;
 
 public class SpellBookGeneratorPanel extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -55,6 +56,20 @@ public class SpellBookGeneratorPanel extends JPanel {
         this.intelligenceScore = new JComboBox<>(SpellTable.INTELLIGENCE_SCORE);
         this.intelligenceScore.setSelectedIndex(0);
         selectionPanel.add(this.intelligenceScore);
+
+        // Update intelligence score based on caster class
+        this.casterClass.addItemListener(e -> {
+            if (e.getStateChange() == ItemEvent.SELECTED) {
+                String selectedClass = (String)e.getItem();
+                if (selectedClass.equals(SpellTable.SPELL_BOOK_CLASSES[0])) {
+                    this.intelligenceScore.setModel(new DefaultComboBoxModel<>(SpellTable.INTELLIGENCE_SCORE));
+                }
+                else {
+                    this.intelligenceScore.setModel(new DefaultComboBoxModel<>(SpellTable.ILLUSIONIST_INTELLIGENCE_SCORE));
+                }
+                this.intelligenceScore.setSelectedIndex(0);
+            }
+        });
 
         JButton generateButton = new JButton("Generate");
         Dimension bd = new Dimension(90, 20);

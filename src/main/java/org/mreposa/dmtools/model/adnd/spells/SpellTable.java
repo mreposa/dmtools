@@ -3,7 +3,8 @@ package org.mreposa.dmtools.model.adnd.spells;
 public class SpellTable {
     public static final String[] SPELL_CLASSES = {"Magic-User", "Cleric", "Druid", "Illusionist"};
     public static final String[] SPELL_COUNT = {"1", "2", "3", "4", "5", "6", "7", "8"};
-    public static final String[] SPELL_LEVELS = {"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+    public static final String[] MU_SPELL_LEVELS = {"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+    public static final String[] SPELL_LEVELS = {"1", "2", "3", "4", "5", "6", "7"};
 
     public static final String[] MAGIC_USER_LEVEL_1 = {"affect normal fires", "alarm", "armor", "burning hands", "charm person", "comprehend languages", "dancing lights", "detect magic", "enlarge", "erase", "feather fall", "find familiar", "firewater", "friends", "grease", "hold portal", "identify", "jump", "light", "magic missile", "melt", "mending", "message", "mount", "Nystul's magic aura", "precipitation", "protection from evil", "push", "read magic", "run", "shield", "shocking grasp", "sleep", "spider climb", "taunt", "Tenser's floating disc", "unseen servant", "ventriloquism", "wizard mark", "write"};
     public static final String[] MAGIC_USER_LEVEL_2 = {"audible glamer", "bind", "continual light", "darkness 15' radius", "deeppockets", "detect evil/good", "detect invisibility", "ESP", "flaming sphere", "fool's gold", "forget", "invisibility", "irritation", "knock", "know alignment", "Leomund's trap", "levitate", "locate object", "magic mouth", "Melf's acid arrow", "mirror image", "preserve", "protection from cantrips", "pyrotechnics", "ray of enfeeblement", "rope trick", "scare", "shatter", "stinking cloud", "strength", "Tasha's uncontrollable hideous laughter", "vocalize", "web", "whip", "wizard lock", "zephyr"};
@@ -43,9 +44,14 @@ public class SpellTable {
     // Spell Book Generation
     public static final String[] SPELL_BOOK_CLASSES = {"Magic-User", "Illusionist"};
     public static final String[] CASTER_LEVEL = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"};
+
     public static final String[] INTELLIGENCE_SCORE = {"9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19 or higher"};
     public static final int[] MIN_NUMBER_SPELLS = {4, 5, 5, 5, 6, 6,  7,  7,  8,  9, 10};
     public static final int[] MAX_NUMBER_SPELLS = {6, 7, 7, 7, 9, 9, 11, 11, 14, 18, MAGIC_USER_LEVEL_1.length};
+
+    public static final String[] ILLUSIONIST_INTELLIGENCE_SCORE = {"15", "16", "17", "18", "19 or higher"};
+    public static final int[] ILLUSIONIST_MIN_NUMBER_SPELLS = {7,  7,  8,  9, 10};
+    public static final int[] ILLUSIONIST_MAX_NUMBER_SPELLS = {11, 11, 14, 18, MAGIC_USER_LEVEL_1.length};
 
     public static final int[] MAGIC_USER_MAX_SPELL_LEVEL = {1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9};
     public static final int[] ILLUSIONIST_MAX_SPELL_LEVEL = {1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7};
