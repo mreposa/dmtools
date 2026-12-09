@@ -145,13 +145,7 @@ public class SpellBookGenerator {
         int spellCount;
         int spellCountMin;
         int spellCountMax;
-
-        if (casterClass.equals(SpellTable.SPELL_BOOK_CLASSES[0])) {
-            spellCount = SpellTable.MIN_NUMBER_SPELLS[0];
-        }
-        else {
-            spellCount = SpellTable.ILLUSIONIST_MIN_NUMBER_SPELLS[0];
-        }
+        spellCount = SpellTable.MIN_NUMBER_SPELLS[0];
 
         if (casterLevel > 1) {
             if (casterClass.equals(SpellTable.SPELL_BOOK_CLASSES[0])) {
